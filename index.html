@@ -1,0 +1,2435 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>موسوعة تعليم الكبار وعلم نفس التعلم — دليل دراسي تفاعلي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Terracotta Style Tokens */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+      --surface-elevated: #fcf8f2;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --featured-border: #c98a6b;
+      --emerald-border: #b5d6c9;
+      --secondary-btn-border: #c4b29e;
+      --error-border: #e2b2b2;
+
+      /* Accents */
+      --primary: #b84a24;
+      --primary-hover: #9c3d1c;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --error-container: #fae8e8;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+      --radar-fill-1: rgba(184, 74, 36, 0.14);
+      --radar-fill-2: rgba(29, 99, 86, 0.16);
+      --radar-fill-3: rgba(181, 137, 62, 0.16);
+
+      /* Fonts (Arabic-first hierarchy + Mono for numeric/meta) */
+      --font-headline: 'Amiri', serif;
+      --font-body: 'IBM Plex Sans Arabic', sans-serif;
+      --font-label: 'IBM Plex Sans Arabic', 'IBM Plex Mono', monospace;
+      --font-mono: 'IBM Plex Mono', 'IBM Plex Sans Arabic', monospace;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.07);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+
+      /* 2. Shared Tokens */
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --focus: #b84a24;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.4rem, 1.5rem + 3.2vw, 4rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.5rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem);
+      --label-size: clamp(0.78rem, 0.74rem + 0.15vw, 0.875rem);
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Page Container */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography Hierarchy */
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      letter-spacing: 0;
+      color: var(--on-surface);
+      margin: var(--space-sm) 0 var(--space-md);
+    }
+    .title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: clamp(1.1rem, 1rem + 0.35vw, 1.3rem);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      line-height: 1.75;
+      margin: 0;
+    }
+    h2.section-heading {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      letter-spacing: 0;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0 var(--space-md);
+    }
+    h2.section-heading em {
+      font-style: italic;
+      color: var(--primary);
+    }
+    h3.sub-heading {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+    .prose {
+      max-width: 68ch;
+      color: var(--on-surface);
+      margin-bottom: var(--space-md);
+    }
+    .prose strong {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    /* Brass Ornamental Rule */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin-block: var(--space-lg);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Hero & Overview */
+    .hero-block {
+      padding-top: var(--space-lg);
+    }
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--warm-hairline);
+    }
+    .badge-emerald {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--emerald-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .badge-brass {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--featured-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Arched Landmark Cards */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+    .arch-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .arch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--featured-border);
+    }
+    .arch-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .arch-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.85rem, 1.5rem + 1vw, 2.35rem);
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.2;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .arch-caption {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    /* Chapter Index Strip & Progress */
+    .chapter-nav {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .chapter-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .chapter-link {
+      text-decoration: none;
+      color: var(--on-surface);
+      background: var(--surface-elevated);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 600;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .chapter-link:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .progress-track {
+      flex: 1;
+      min-width: 180px;
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .progress-text {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section Containers */
+    .narrative-section {
+      padding-top: var(--space-lg);
+      border-top: var(--warm-hairline);
+    }
+    .tonal-band {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      border: 1px solid var(--outline-variant);
+    }
+    .panel-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    .panel-elevated {
+      background: var(--surface-elevated);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+
+    /* Adaptive Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .two-col-equal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Feature / Assumption Cards */
+    .assumption-card {
+      background: var(--surface-elevated);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .index-tag {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 2px 10px;
+      border-radius: var(--rounded);
+      align-self: flex-start;
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary {
+      background: transparent;
+      border-color: var(--secondary-btn-border);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover { background: var(--surface-container); }
+    .btn-pill-toggle {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-elevated);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-pill-toggle[aria-pressed="true"],
+    .btn-pill-toggle.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-elevated);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      margin-top: var(--space-lg);
+    }
+    table.scholar-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+      min-width: 560px;
+    }
+    table.scholar-table thead th {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-md);
+      border-bottom: var(--warm-hairline);
+    }
+    table.scholar-table tbody td {
+      padding: var(--space-md);
+      border-bottom: var(--warm-hairline);
+      vertical-align: top;
+      font-size: 0.98rem;
+    }
+    table.scholar-table tbody tr:last-child td { border-bottom: none; }
+    .col-key { font-weight: 700; color: var(--primary); width: 22%; }
+
+    /* Callout Quote */
+    .pull-quote {
+      border-right: 4px solid var(--primary);
+      background: var(--primary-container);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded) 0 0 var(--rounded);
+      margin: var(--space-lg) 0;
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      line-height: 1.65;
+      color: var(--on-surface);
+    }
+
+    /* Interactive SVG Diagrams */
+    .svg-stage {
+      background: var(--surface-elevated);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .interactive-svg {
+      width: 100%;
+      height: auto;
+      max-width: 440px;
+      display: block;
+    }
+    .maslow-tier {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .maslow-tier:hover { opacity: 0.92; }
+    .maslow-tier.is-selected path,
+    .maslow-tier.is-selected polygon {
+      stroke: var(--on-surface);
+      stroke-width: 2.5px;
+    }
+    .kolb-node {
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+    .kolb-node:hover { opacity: 0.9; }
+    .kolb-node.is-selected rect {
+      stroke: var(--on-surface);
+      stroke-width: 2.5px;
+    }
+
+    /* Sliders & Controls */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .control-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+    .control-val {
+      font-family: var(--font-mono);
+      color: var(--primary);
+      font-weight: 700;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 36px;
+      cursor: pointer;
+    }
+
+    /* Chart Wrapper */
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 330px;
+      height: 330px;
+      margin-top: var(--space-md);
+    }
+
+    /* Facilitator Checklist */
+    .checklist-list {
+      list-style: none;
+      padding: 0;
+      margin: var(--space-md) 0 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .checklist-item {
+      background: var(--surface-elevated);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      cursor: pointer;
+      min-height: 48px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .checklist-item:hover { background: var(--surface-container-low); }
+    .checklist-item.is-checked {
+      background: var(--tertiary-container);
+      border-color: var(--emerald-border);
+    }
+    .checklist-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      accent-color: var(--tertiary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* Quiz & Assessment Section */
+    .quiz-card {
+      background: var(--surface-elevated);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    .quiz-q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-sm);
+    }
+    .quiz-q-title {
+      font-family: var(--font-headline);
+      font-size: 1.3rem;
+      font-weight: 700;
+      line-height: 1.5;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      width: 100%;
+      text-align: right;
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.98rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: var(--surface-container-low);
+      box-shadow: var(--soft-shadow);
+    }
+    .quiz-opt-btn.is-correct {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+      font-weight: 700;
+    }
+    .quiz-opt-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+      font-weight: 600;
+    }
+    .quiz-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.95rem;
+      line-height: 1.65;
+      display: none;
+    }
+    .quiz-feedback.is-visible { display: block; }
+    .quiz-feedback.is-correct {
+      background: var(--tertiary-container);
+      border-right: 4px solid var(--tertiary);
+      color: var(--on-tertiary-container);
+    }
+    .quiz-feedback.is-wrong {
+      background: var(--error-container);
+      border-right: 4px solid var(--error);
+      color: var(--on-surface);
+    }
+
+    .score-banner {
+      background: var(--primary-container);
+      border: 1px solid var(--featured-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    .source-footer {
+      border-top: var(--warm-hairline);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      line-height: 1.75;
+    }
+
+    /* Container Queries & Mobile Breakpoint */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 520px) {
+      .two-col-equal { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 820px) {
+      .split-grid { grid-template-columns: 1fr; }
+      .score-banner { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .tonal-band { padding: var(--space-md); }
+      .two-col-equal { grid-template-columns: 1fr; }
+    }
+
+    /* Scroll Reveal */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-section { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="page-grid">
+
+    <!-- ==================== HERO & OVERVIEW ==================== -->
+    <header class="hero-block">
+      <div class="hero-meta-row">
+        <span class="kicker">
+          <i data-lucide="book-open" style="width:16px;height:16px;" aria-hidden="true"></i>
+          ملزمة دراسية تفاعلية شاملة
+        </span>
+        <span class="badge-emerald">
+          <i data-lucide="compass" style="width:15px;height:15px;" aria-hidden="true"></i>
+          الأندراغوجيا وعلم نفس التعلم
+        </span>
+      </div>
+
+      <h1 class="title">موسوعة <em>تعليم الكبار</em> وعلم نفس التعلم</h1>
+      <p class="standfirst">
+        رحلة منهجية متكاملة تشرح الأسس النفسية والتربوية لتعلم الراشدين؛ بدءًا من فلسفة الأندراغوجيا ومقارنتها بتعليم الصغار، مرورًا بشروط التعلم ونظرياته الكبرى، وصولًا إلى دورة التعلم التجريبي ومقاومة النسيان، مع مختبرات تفاعلية وبنك أسئلة شامل.
+      </p>
+
+      <div class="ornament-rule">◆ خريطة المحاور العلمية للملزمة ◆</div>
+
+      <div class="arch-grid">
+        <article class="arch-card is-featured">
+          <span class="arch-label">المحور الأول</span>
+          <span class="arch-value">٦ افتراضات</span>
+          <span class="arch-caption">نموذج نولز للأندراغوجيا</span>
+        </article>
+        <article class="arch-card">
+          <span class="arch-label">المحور الثاني والثالث</span>
+          <span class="arch-value">٤ مدارس</span>
+          <span class="arch-caption">السلوكية، الجشطالت، المعرفية، الاجتماعية</span>
+        </article>
+        <article class="arch-card">
+          <span class="arch-label">المحور الرابع</span>
+          <span class="arch-value">٤ مراحل</span>
+          <span class="arch-caption">دورة كولب ومنحنى إبنجهاوس</span>
+        </article>
+        <article class="arch-card">
+          <span class="arch-label">التقويم الختامي</span>
+          <span class="arch-value">١٣ تمرينًا</span>
+          <span class="arch-caption">اختيار متعدد، صواب وخطأ، ودراسة حالة</span>
+        </article>
+      </div>
+    </header>
+
+    <!-- Chapter Navigation & Mastery Progress -->
+    <nav class="chapter-nav" aria-label="فهرس المحاور">
+      <div class="chapter-links">
+        <a class="chapter-link" href="#sec-andragogy">١. الأندراغوجيا والخصائص</a>
+        <a class="chapter-link" href="#sec-conditions">٢. شروط التعلم والدافعية</a>
+        <a class="chapter-link" href="#sec-theories">٣. نظريات التعلم الكبرى</a>
+        <a class="chapter-link" href="#sec-kolb-memory">٤. دورة كولب والذاكرة</a>
+        <a class="chapter-link" href="#sec-methods">٥. طرائق التدريس والميسر</a>
+        <a class="chapter-link" href="#sec-quiz">٦. الأسئلة والتمارين التفاعلية</a>
+      </div>
+      <div class="progress-row">
+        <span class="progress-text">تقدمك في الأنشطة والاختبار: <strong id="global-progress-label">0%</strong></span>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="global-progress-bar">
+          <div class="progress-fill" id="global-progress-fill"></div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ==================== SECTION 1: ANDRAGOGY ==================== -->
+    <section id="sec-andragogy" class="narrative-section reveal-section">
+      <span class="kicker">المحور الأول — الأساس المفاهيمي</span>
+      <h2 class="section-heading">لماذا لا يُعلَّم الراشد كالطفل؟ <em>فلسفة الأندراغوجيا</em> وخصائص المتعلم الكبير</h2>
+
+      <p class="prose">
+        يتجاوز <strong>تعليم الكبار</strong> <bdi dir="ltr">(Adult Education)</bdi> المفهوم الضيق لمحو الأمية الأبجدية؛ إذ تعرفه منظمة اليونسكو بوصفه منظومة شاملة من العمليات التربوية المنظمة التي تمكّن الأفراد الذين تجاوزوا سن التعليم النظامي الإلزامي من تنمية قدراتهم، وإثراء معارفهم، وتطوير مؤهلاتهم المهنية والاجتماعية في إطار <strong>التعلم مدى الحياة</strong>.
+      </p>
+      <p class="prose">
+        في النصف الثاني من القرن العشرين، بلور عالم التربية الأمريكي <strong>مالكولم نولز</strong> <bdi dir="ltr">(Malcolm Knowles)</bdi> مصطلح <strong>الأندراغوجيا</strong> <bdi dir="ltr">(Andragogy)</bdi> بوصفه فن وعلم مساعدة الكبار على التعلم، مميزًا إياه عن <strong>البيداغوجيا</strong> <bdi dir="ltr">(Pedagogy)</bdi> التي تعنى بتوجيه الصغار وتعليمهم. يقوم هذا التمييز على حقيقة أن الراشد يدخل قاعة التعلم وهو يحمل تاريخًا من الخبرات، وأدوارًا اجتماعية ومهنية، وحاجة ملحة لتطبيق ما يتعلمه فورًا.
+      </p>
+
+      <div class="pull-quote">
+        «لا يبدأ التعلم الحقيقي عند الكبير بتلقي المعلومات الجاهزة، بل يبدأ عندما يدرك الصلة المباشرة بين المعرفة الجديدة ومشكلة واقعية يواجهها في حياته أو عمله».
+      </div>
+
+      <h3 class="sub-heading">الافتراضات الستة لنموذج الأندراغوجيا عند نولز</h3>
+      <div class="card-grid">
+        <article class="assumption-card">
+          <span class="index-tag">01</span>
+          <h4 class="sub-heading" style="margin:0;">الحاجة إلى المعرفة</h4>
+          <p class="prose" style="margin:0;">يحتاج الكبير أن يعرف <strong>لماذا</strong> يتعلم موضوعًا معينًا وما العائد العملي منه قبل أن يبذل جهدًا في تحصيله.</p>
+        </article>
+        <article class="assumption-card">
+          <span class="index-tag">02</span>
+          <h4 class="sub-heading" style="margin:0;">مفهوم الذات المستقل</h4>
+          <p class="prose" style="margin:0;">ينتقل الفرد من الاعتمادية الكاملة على المعلم إلى شخصية موجهة ذاتيًا ترفض التلقين السلطوي وتشارك في التخطيط.</p>
+        </article>
+        <article class="assumption-card">
+          <span class="index-tag">03</span>
+          <h4 class="sub-heading" style="margin:0;">دور الخبرة السابقة</h4>
+          <p class="prose" style="margin:0;">يمتلك الراشد رصيدًا ثريًا من التجارب يمثل أغنى مصدر للتعلم، لذا يصبح الحوار وتبادل الخبرات أساسيين.</p>
+        </article>
+        <article class="assumption-card">
+          <span class="index-tag">04</span>
+          <h4 class="sub-heading" style="margin:0;">الاستعداد للتعلم</h4>
+          <p class="prose" style="margin:0;">يرتبط استعداد الكبير للتعلم بمتطلبات أدواره الاجتماعية والمهنية المتجددة (العمل، الأسرة، المواطنة).</p>
+        </article>
+        <article class="assumption-card">
+          <span class="index-tag">05</span>
+          <h4 class="sub-heading" style="margin:0;">التوجه نحو حل المشكلات</h4>
+          <p class="prose" style="margin:0;">يميل تعليم الكبار إلى التمركز حول المشكلات الحياتية والتطبيق الفوري لا حول المواد الدراسية المؤجلة.</p>
+        </article>
+        <article class="assumption-card">
+          <span class="index-tag">06</span>
+          <h4 class="sub-heading" style="margin:0;">الدافعية الداخلية</h4>
+          <p class="prose" style="margin:0;">رغم وجود حوافز خارجية كالترقية، تظل الدوافع الداخلية كتحسين جودة الحياة وتقدير الذات هي الأقوى أثرًا.</p>
+        </article>
+      </div>
+
+      <!-- Interactive Comparison Lab -->
+      <div class="tonal-band card-wrapper" style="margin-top: var(--space-xl);">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:var(--space-md); margin-bottom:var(--space-md);">
+          <div>
+            <span class="badge-brass">مثال تفاعلي تطبيقي</span>
+            <h3 class="sub-heading" style="margin-top:var(--space-xs);">كيف يتغير تصميم الموقف التعليمي بين البيداغوجيا والأندراغوجيا؟</h3>
+          </div>
+        </div>
+        <p class="prose" style="margin-bottom:var(--space-md);">اختر أحد السيناريوهات التدريبية التالية لتقارن مباشرة بين معالجة المعلم التقليدي (البيداغوجيا) ومعالجة الميسّر التربوي (الأندراغوجيا):</p>
+
+        <div class="btn-row" id="scenario-buttons" role="group" aria-label="اختيار سيناريو تعليمي">
+          <button type="button" class="btn-pill-toggle is-active" aria-pressed="true" onclick="selectScenario('literacy', this)">محو الأمية الوظيفية</button>
+          <button type="button" class="btn-pill-toggle" aria-pressed="false" onclick="selectScenario('digital', this)">المهارات الرقمية للموظفين</button>
+          <button type="button" class="btn-pill-toggle" aria-pressed="false" onclick="selectScenario('craft', this)">إدارة مشروع حرفي صغير</button>
+          <button type="button" class="btn-pill-toggle" aria-pressed="false" onclick="selectScenario('health', this)">التثقيف الصحي والأسري</button>
+        </div>
+
+        <div class="two-col-equal" style="margin-top:var(--space-lg);" id="scenario-output">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Structured Table -->
+      <div class="table-wrap">
+        <table class="scholar-table">
+          <thead>
+            <tr>
+              <th>معيار المقارنة</th>
+              <th>البيداغوجيا (تعليم الصغار)</th>
+              <th>الأندراغوجيا (تعليم الكبار)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-key">صورة المتعلم</td>
+              <td>شخصية تابعة تعتمد على المعلم في تحديد ما تتعلمه وكيف ومتى.</td>
+              <td>شخصية مستقلة موجهة ذاتيًا تتحمل مسؤولية قراراتها التعليمية.</td>
+            </tr>
+            <tr>
+              <td class="col-key">قيمة الخبرة السابقة</td>
+              <td>خبرة محدودة؛ والاعتماد الأكبر يكون على خبرة المعلم والكتاب المدرسي.</td>
+              <td>رصيد غني يمثل مرجعية أساسية يُبنى عليها المحتوى عبر النقاش.</td>
+            </tr>
+            <tr>
+              <td class="col-key">دافع الاستعداد</td>
+              <td>يرتبط بالانتقال من مرحلة دراسية إلى أخرى وبضغط الأهل والاختبارات.</td>
+              <td>ينبع من حاجة عملية ملحة لأداء دور مهني أو اجتماعي بكفاءة.</td>
+            </tr>
+            <tr>
+              <td class="col-key">بنية المنهج</td>
+              <td>منطق المواد الدراسية المتسلسلة (تعلُّم مؤجل التطبيق).</td>
+              <td>وحدات ومشروعات لحل مشكلات حياتية (تعلُّم فوري التطبيق).</td>
+            </tr>
+            <tr>
+              <td class="col-key">دور القائم بالتدريس</td>
+              <td>ناقل للمعرفة ومصدر للسلطة والتقويم التنافسي.</td>
+              <td><strong>ميسّر</strong> <bdi dir="ltr">(Facilitator)</bdi> وشريك ينسق الحوار ويهيئ مناخًا داعمًا.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: CONDITIONS & MASLOW ==================== -->
+    <section id="sec-conditions" class="narrative-section reveal-section">
+      <span class="kicker">المحور الثاني — علم نفس التعلم</span>
+      <h2 class="section-heading">ماهية التعلم، شروطه الثلاثة، و<em>دينامية الدافعية</em> عند الراشدين</h2>
+
+      <p class="prose">
+        في علم نفس التعلم، يُعرَّف <strong>التعلم</strong> بأنه <em>تغير شبه دائم في السلوك أو الأداء أو البنية المعرفية ناتج عن الخبرة والممارسة المعززة</em>. ومن الضروري التمييز الدقيق بين التعلم وبين التغيرات الناتجة عن <strong>النضج البيولوجي</strong> (مثل تغير القدرة الجسمية بفعل النمو الفسيولوجي دون تدريب) أو التغيرات العابرة المؤقتة كالتعب والمرض والانفعال الحاد.
+      </p>
+
+      <div class="card-grid" style="margin-bottom: var(--space-xl);">
+        <article class="panel-elevated">
+          <span class="badge-emerald">الشرط الأول</span>
+          <h3 class="sub-heading" style="margin-top:var(--space-sm);">النضج والاستعداد</h3>
+          <p class="prose" style="margin:0;">بلوغ المستوى الجسمي والعقلي والانفعالي اللازم لاكتساب المهارة. لدى الكبار، لا يعني غياب النضج، بل تهيئة البنية المعرفية والانتباهية دون إجهاد بصري أو سمعي.</p>
+        </article>
+        <article class="panel-elevated">
+          <span class="badge-brass">الشرط الثاني</span>
+          <h3 class="sub-heading" style="margin-top:var(--space-sm);">الدافعية والحاجة</h3>
+          <p class="prose" style="margin:0;">طاقة داخلية تحرك المتعلم نحو الهدف وتحافظ على مثابرته. دون دافعية واضحة، يتحول الحضور الجسدي في قاعة تعليم الكبار إلى تسرب مبكر.</p>
+        </article>
+        <article class="panel-elevated">
+          <span class="badge-emerald">الشرط الثالث</span>
+          <h3 class="sub-heading" style="margin-top:var(--space-sm);">الممارسة والتعزيز</h3>
+          <p class="prose" style="margin:0;">التكرار الموجه المصحوب بتغذية راجعة تصحيحية. التكرار الأعمى لا ينتج تعلمًا؛ بل الممارسة الواعية التي ترسخ الاستجابة الصحيحة.</p>
+        </article>
+      </div>
+
+      <!-- Interactive Maslow Pyramid -->
+      <div class="panel-card">
+        <span class="badge-brass">رسم توضيحي تفاعلي</span>
+        <h3 class="sub-heading" style="margin-top:var(--space-xs);">تدرج الحاجات عند أبراهام ماسلو وتفسيره في فصول تعليم الكبار</h3>
+        <p class="prose" style="margin-bottom:var(--space-md);">انقر على أي طبقة من طبقات الهرم لاستكشاف كيف تؤثر الحاجات غير المشبعة في قدرة المتعلم الكبير على التركيز والاستمرار:</p>
+
+        <div class="split-grid">
+          <div class="svg-stage">
+            <svg class="interactive-svg" viewBox="0 0 420 340" role="img" aria-label="هرم ماسلو التفاعلي للحاجات">
+              <!-- Tier 5: Self Actualization (Top) -->
+              <g class="maslow-tier is-selected" id="maslow-tier-4" onclick="selectMaslow(4)" onkeydown="handleSvgKey(event, selectMaslow, 4)" tabindex="0" role="button" aria-label="تحقيق الذات">
+                <polygon points="210,18 164,78 256,78" fill="var(--primary)" stroke="var(--surface-elevated)" stroke-width="2" />
+                <text x="210" y="62" text-anchor="middle" fill="var(--on-primary)" font-family="IBM Plex Sans Arabic" font-size="13" font-weight="700">تحقيق الذات</text>
+              </g>
+              <!-- Tier 4: Esteem -->
+              <g class="maslow-tier" id="maslow-tier-3" onclick="selectMaslow(3)" onkeydown="handleSvgKey(event, selectMaslow, 3)" tabindex="0" role="button" aria-label="تقدير الذات والمكانة">
+                <polygon points="160,84 260,84 294,142 126,142" fill="var(--secondary)" stroke="var(--surface-elevated)" stroke-width="2" />
+                <text x="210" y="118" text-anchor="middle" fill="var(--on-primary)" font-family="IBM Plex Sans Arabic" font-size="14" font-weight="700">تقدير الذات والمكانة</text>
+              </g>
+              <!-- Tier 3: Belonging -->
+              <g class="maslow-tier" id="maslow-tier-2" onclick="selectMaslow(2)" onkeydown="handleSvgKey(event, selectMaslow, 2)" tabindex="0" role="button" aria-label="الانتماء والمودة">
+                <polygon points="122,148 298,148 332,206 88,206" fill="var(--tertiary)" stroke="var(--surface-elevated)" stroke-width="2" />
+                <text x="210" y="182" text-anchor="middle" fill="var(--on-primary)" font-family="IBM Plex Sans Arabic" font-size="14" font-weight="700">الانتماء والتقبل الاجتماعي</text>
+              </g>
+              <!-- Tier 2: Safety -->
+              <g class="maslow-tier" id="maslow-tier-1" onclick="selectMaslow(1)" onkeydown="handleSvgKey(event, selectMaslow, 1)" tabindex="0" role="button" aria-label="الأمان النفسي">
+                <polygon points="84,212 336,212 370,270 50,270" fill="var(--data-4)" stroke="var(--surface-elevated)" stroke-width="2" />
+                <text x="210" y="246" text-anchor="middle" fill="var(--on-primary)" font-family="IBM Plex Sans Arabic" font-size="14" font-weight="700">الأمان النفسي والوظيفي</text>
+              </g>
+              <!-- Tier 1: Physiological (Base) -->
+              <g class="maslow-tier" id="maslow-tier-0" onclick="selectMaslow(0)" onkeydown="handleSvgKey(event, selectMaslow, 0)" tabindex="0" role="button" aria-label="الحاجات الفسيولوجية">
+                <polygon points="46,276 374,276 406,330 14,330" fill="var(--on-surface-variant)" stroke="var(--surface-elevated)" stroke-width="2" />
+                <text x="210" y="309" text-anchor="middle" fill="var(--on-primary)" font-family="IBM Plex Sans Arabic" font-size="14" font-weight="700">الحاجات الأساسية والظروف المعيشية</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="panel-elevated" id="maslow-detail" aria-live="polite">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: LEARNING THEORIES ==================== -->
+    <section id="sec-theories" class="narrative-section reveal-section">
+      <span class="kicker">المحور الثالث — مدارس علم نفس التعلم</span>
+      <h2 class="section-heading">من الاشتراط والتعزيز إلى <em>الاستبصار وبناء المعنى</em>: كيف يفسر العلماء تعلم الكبير؟</h2>
+
+      <p class="prose">
+        لا يوجد إطار نظري واحد يفسر كل أنواع التعلم البشري؛ فالميسّر الواعي يمزج بين قوانين السلوكية في إتقان المهارات وإزالة القلق، وبين الرؤى المعرفية والبنائية في تنمية الفهم العميق وتوظيف الخبرة.
+      </p>
+
+      <div class="card-grid" style="margin-bottom: var(--space-xl);">
+        <article class="panel-elevated">
+          <span class="index-tag">المدرسة السلوكية</span>
+          <h3 class="sub-heading" style="margin-top:var(--space-sm);">بافلوف، ثورندايك، وسكنر</h3>
+          <p class="prose" style="margin:0;">
+            ترى أن التعلم ارتباط بين مثير واستجابة. يفسر <strong>الاشتراط الكلاسيكي (بافلوف)</strong> لماذا يخشى بعض الكبار قاعات الدراسة بسبب ذكريات عقاب قديمة وكيف نُبدّد هذا الخوف بارتباطات آمنة. أما <strong>ثورندايك</strong> فيضع ثلاثة قوانين حاكمة: <em>الاستعداد</em>، <em>التدريب</em> (الاستعمال يثبّت والإهمال يُضعف)، و<em>الأثر</em> (النتائج السارة ترسخ السلوك). ويؤكد <strong>سكنر</strong> في الاشتراط الإجرائي على <em>التعزيز الفوري</em> والتدرج من البسيط إلى المركب.
+          </p>
+        </article>
+        <article class="panel-elevated">
+          <span class="index-tag">الجشطالت والاستبصار</span>
+          <h3 class="sub-heading" style="margin-top:var(--space-sm);">فرتهيمر وكوهلر</h3>
+          <p class="prose" style="margin:0;">
+            ترفض اختزال التعلم في محاولات عمياء، وتؤكد أن الفرد يدرك <strong>الكل قبل الأجزاء</strong> عبر <em>الاستبصار</em> وإعادة تنظيم المجال الإدراكي. تطبيقها الذهبي في تعليم الكبار هو <strong>الطريقة الكلية</strong> في تعليم القراءة (البدء بجمل ذات معنى مألوف ثم تحليلها إلى كلمات وحروف) بدل التهجئة المنعزلة المملة.
+          </p>
+        </article>
+        <article class="panel-elevated">
+          <span class="index-tag">البنائية والمعرفية</span>
+          <h3 class="sub-heading" style="margin-top:var(--space-sm);">بياجيه وفيجوتسكي وأوزوبل</h3>
+          <p class="prose" style="margin:0;">
+            يرى <strong>جان بياجيه</strong> أن التعلم توازن مستمر بين <em>التمثل</em> (دمج الخبرة الجديدة في البنية القائمة) و<em>المواءمة</em> (تعديل البنية القديمة). ويقدم <strong>فيجوتسكي</strong> مفهوم <em>منطقة النمو القريب</em> و<em>السقالات التعليمية</em> عبر دعم الأقران والميسر. بينما يشدد <strong>أوزوبل</strong> على <em>التعلم ذي المعنى</em> بربط الجديد بالمنظمات المعرفية السابقة.
+          </p>
+        </article>
+        <article class="panel-elevated">
+          <span class="index-tag">التعلم الاجتماعي</span>
+          <h3 class="sub-heading" style="margin-top:var(--space-sm);">ألبرت باندورا</h3>
+          <p class="prose" style="margin:0;">
+            يتعلم الكبير قدرًا كبيرًا من المهارات المهنية والاجتماعية عبر <strong>الملاحظة والنمذجة</strong>، عبر أربع عمليات: <em>الانتباه، الاحتفاظ، الاستعادة الحركية، والدافعية</em>. لذا تزيد فعالية ورش العمل حين يعرض متعلم قرين ناجح تجربته الواقعية أمام زملائه.
+          </p>
+        </article>
+      </div>
+
+      <!-- Radar Chart + Thorndike Simulator -->
+      <div class="split-grid">
+        <div class="panel-card">
+          <span class="badge-emerald">مقارنة بيانية متعددة الأبعاد</span>
+          <h3 class="sub-heading" style="margin-top:var(--space-xs);">موازنة مدارس التعلم عبر ٥ معايير تربوية</h3>
+          <p class="prose" style="font-size:0.95rem; margin-bottom:var(--space-sm);">رسم تحليلي يوضح التركيز النسبي لكل مدرسة وفق الأدبيات التربوية (مقياس نسبي من 1 إلى 10):</p>
+          <div class="btn-row" id="theory-filter-row">
+            <button type="button" class="btn-pill-toggle is-active" aria-pressed="true" onclick="toggleTheorySeries('all', this)">عرض الكل</button>
+            <button type="button" class="btn-pill-toggle" aria-pressed="false" onclick="toggleTheorySeries('behavior', this)">السلوكية</button>
+            <button type="button" class="btn-pill-toggle" aria-pressed="false" onclick="toggleTheorySeries('construct', this)">البنائية المعرفية</button>
+            <button type="button" class="btn-pill-toggle" aria-pressed="false" onclick="toggleTheorySeries('social', this)">الاجتماعية</button>
+          </div>
+          <div class="chart-box" style="min-height: 340px; height: 340px;">
+            <canvas id="theoriesRadarChart" aria-label="مقارنة مدارس علم نفس التعلم"></canvas>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <span class="badge-brass">مختبر تفاعلي — قوانين ثورندايك</span>
+          <h3 class="sub-heading" style="margin-top:var(--space-xs);">محاكي الاستعداد، التدريب، والأثر</h3>
+          <p class="prose" style="font-size:0.95rem; margin-bottom:var(--space-md);">حرّك المؤشرات لمحاكاة أثر قوانين ثورندايك الثلاثة على تحسن الأداء وتناقص الأخطاء عبر ١٠ جلسات تدريبية:</p>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="slider-readiness">١. قانون الاستعداد (التهيئة النفسية)</label>
+              <span class="control-val" id="val-readiness">70%</span>
+            </div>
+            <input type="range" id="slider-readiness" min="20" max="100" value="70" oninput="updateThorndikeLab()">
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="slider-exercise">٢. قانون التدريب (انتظام الممارسة)</label>
+              <span class="control-val" id="val-exercise">65%</span>
+            </div>
+            <input type="range" id="slider-exercise" min="20" max="100" value="65" oninput="updateThorndikeLab()">
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="slider-effect">٣. قانون الأثر (التعزيز الفوري والنجاح)</label>
+              <span class="control-val" id="val-effect">80%</span>
+            </div>
+            <input type="range" id="slider-effect" min="20" max="100" value="80" oninput="updateThorndikeLab()">
+          </div>
+
+          <div class="chart-box" style="min-height: 250px; height: 250px;">
+            <canvas id="thorndikeChart" aria-label="منحنى الأداء والأخطاء وفق قوانين ثورندايك"></canvas>
+          </div>
+          <p class="prose" id="thorndike-insight" style="font-size:0.92rem; margin-top:var(--space-sm); margin-bottom:0; color:var(--tertiary); font-weight:600;"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 4: KOLB & MEMORY ==================== -->
+    <section id="sec-kolb-memory" class="narrative-section reveal-section">
+      <span class="kicker">المحور الرابع — التعلم التجريبي والذاكرة</span>
+      <h2 class="section-heading">دورة <em>كولب للتعلم التجريبي</em>، أنظمة الذاكرة، وهزيمة منحنى النسيان</h2>
+
+      <p class="prose">
+        في تعليم الكبار، نادرًا ما ترسخ المعلومة النظرية المجردة وحدها؛ بل ينمو الفهم عندما يمر الراشد بدورة متكاملة وصفها <strong>ديفيد كولب</strong> <bdi dir="ltr">(David Kolb)</bdi> تجمع بين التجربة المباشرة والتأمل والتنظير والتطبيق العملي.
+      </p>
+
+      <!-- Interactive SVG Kolb Cycle -->
+      <div class="panel-card" style="margin-bottom: var(--space-xl);">
+        <span class="badge-brass">مخطط دائري تفاعلي</span>
+        <h3 class="sub-heading" style="margin-top:var(--space-xs);">استكشف المراحل الأربع لدورة كولب في قاعة تعليم الكبار</h3>
+        <p class="prose" style="margin-bottom:var(--space-md);">انقر على أي مرحلة في الدائرة للاطلاع على وظيفتها المعرفية ومثال تطبيقي مباشر في تدريب الراشدين:</p>
+
+        <div class="split-grid">
+          <div class="svg-stage">
+            <svg class="interactive-svg" viewBox="0 0 420 360" role="img" aria-label="دورة كولب للتعلم التجريبي">
+              <!-- Connecting Circle Arrows -->
+              <circle cx="210" cy="180" r="118" fill="none" stroke="var(--outline-variant)" stroke-width="3" stroke-dasharray="6 5" />
+              <circle cx="210" cy="180" r="46" fill="var(--primary-container)" stroke="var(--featured-border)" stroke-width="1.5" />
+              <text x="210" y="176" text-anchor="middle" fill="var(--on-primary-container)" font-family="Amiri" font-size="16" font-weight="700">دورة</text>
+              <text x="210" y="196" text-anchor="middle" fill="var(--on-primary-container)" font-family="Amiri" font-size="16" font-weight="700">كولب</text>
+
+              <!-- Node 0: Top -->
+              <g class="kolb-node is-selected" id="kolb-node-0" onclick="selectKolb(0)" onkeydown="handleSvgKey(event, selectKolb, 0)" tabindex="0" role="button" aria-label="الخبرة الملموسة">
+                <rect x="130" y="14" width="160" height="58" rx="12" fill="var(--primary)" />
+                <text x="210" y="40" text-anchor="middle" fill="var(--on-primary)" font-family="IBM Plex Sans Arabic" font-size="13.5" font-weight="700">١. الخبرة الملموسة</text>
+                <text x="210" y="59" text-anchor="middle" fill="var(--on-primary)" font-family="IBM Plex Sans Arabic" font-size="11">الشعور والممارسة المباشرة</text>
+              </g>
+              <!-- Node 1: Left (in RTL flow: clockwise or top -> left -> bottom -> right) -->
+              <g class="kolb-node" id="kolb-node-1" onclick="selectKolb(1)" onkeydown="handleSvgKey(event, selectKolb, 1)" tabindex="0" role="button" aria-label="الملاحظة التأملية">
+                <rect x="10" y="150" width="150" height="58" rx="12" fill="var(--tertiary)" />
+                <text x="85" y="176" text-anchor="middle" fill="var(--on-primary)" font-family="IBM Plex Sans Arabic" font-size="13.5" font-weight="700">٢. الملاحظة التأملية</text>
+                <text x="85" y="195" text-anchor="middle" fill="var(--on-primary)" font-family="IBM Plex Sans Arabic" font-size="11">المراجعة وطرح الأسئلة</text>
+              </g>
+              <!-- Node 2: Bottom -->
+              <g class="kolb-node" id="kolb-node-2" onclick="selectKolb(2)" onkeydown="handleSvgKey(event, selectKolb, 2)" tabindex="0" role="button" aria-label="المفاهيم المجردة">
+                <rect x="130" y="288" width="160" height="58" rx="12" fill="var(--secondary)" />
+                <text x="210" y="314" text-anchor="middle" fill="var(--on-primary)" font-family="IBM Plex Sans Arabic" font-size="13.5" font-weight="700">٣. المفاهيم المجردة</text>
+                <text x="210" y="333" text-anchor="middle" fill="var(--on-primary)" font-family="IBM Plex Sans Arabic" font-size="11">استخلاص القاعدة والمنطق</text>
+              </g>
+              <!-- Node 3: Right -->
+              <g class="kolb-node" id="kolb-node-3" onclick="selectKolb(3)" onkeydown="handleSvgKey(event, selectKolb, 3)" tabindex="0" role="button" aria-label="التجريب النشط">
+                <rect x="260" y="150" width="150" height="58" rx="12" fill="var(--data-4)" />
+                <text x="335" y="176" text-anchor="middle" fill="var(--on-primary)" font-family="IBM Plex Sans Arabic" font-size="13.5" font-weight="700">٤. التجريب النشط</text>
+                <text x="335" y="195" text-anchor="middle" fill="var(--on-primary)" font-family="IBM Plex Sans Arabic" font-size="11">التطبيق في مواقف جديدة</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="panel-elevated" id="kolb-detail" aria-live="polite">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Memory & Ebbinghaus Forgetting Curve -->
+      <div class="tonal-band">
+        <span class="badge-emerald">الذاكرة ومنحنى الاحتفاظ</span>
+        <h3 class="sub-heading" style="margin-top:var(--space-xs);">كيف يعالج دماغ الكبير المعلومات؟ ولماذا يتراجع التذكر بعد المحاضرة؟</h3>
+        <p class="prose">
+          تمر المعلومات بثلاث محطات: <strong>الذاكرة الحسية</strong> (تلتقط المثيرات لثوانٍ)، ثم <strong>الذاكرة العاملة</strong> <bdi dir="ltr">(Working Memory)</bdi> المحدودة السعة، ثم <strong>الذاكرة طويلة المدى</strong> التي يثبت فيها التعلم متى ما رُبط بخبرة سابقة أو مورس بوعي. وقد أثبت عالم النفس الألماني <strong>هيرمان إبنجهاوس</strong> <bdi dir="ltr">(Hermann Ebbinghaus)</bdi> أن الاحتفاظ بالحفظ الآلي يهبط بحدة خلال الأيام الأولى ما لم يُدعم بالمراجعة المتباعدة والتعلم ذي المعنى.
+        </p>
+
+        <div class="btn-row" id="retention-filter-row" style="margin-bottom: var(--space-sm);">
+          <button type="button" class="btn-pill-toggle is-active" aria-pressed="true" onclick="setRetentionMode('compare', this)">مقارنة الاستراتيجيتين</button>
+          <button type="button" class="btn-pill-toggle" aria-pressed="false" onclick="setRetentionMode('decay', this)">الحفظ الآلي دون مراجعة</button>
+          <button type="button" class="btn-pill-toggle" aria-pressed="false" onclick="setRetentionMode('spaced', this)">المراجعة المتباعدة + المعنى</button>
+        </div>
+
+        <div class="panel-elevated">
+          <div class="chart-box" style="min-height: 310px; height: 310px; margin-top:0;">
+            <canvas id="ebbinghausChart" aria-label="منحنى إبنجهاوس للنسيان والمراجعة المتباعدة"></canvas>
+          </div>
+          <p class="prose" style="font-size:0.88rem; color:var(--on-surface-variant); margin-top:var(--space-sm); margin-bottom:0;">
+            ملاحظة منهجية: يمثل المنحنى البني/الرمادي نموذج الانحدار التقليدي عند غياب المراجعة (وفق مبادئ إبنجهاوس الكلاسيكية)، بينما يوضح المنحنى الأخضر أثر التكرار المتباعد في اليوم <bdi dir="ltr">(1, 3, 7, 14)</bdi> وربط المعرفة بالخبرة العملية.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 5: METHODS & FACILITATOR CHECKLIST ==================== -->
+    <section id="sec-methods" class="narrative-section reveal-section">
+      <span class="kicker">المحور الخامس — التطبيق الصفي والمهارات</span>
+      <h2 class="section-heading">طرائق تدريس الكبار الفعالة و<em>حقيبة الميسّر التربوي</em></h2>
+
+      <p class="prose">
+        لأن الكبير يملّ التلقين الأحادي الطويل، يعتمد تعليم الكبار على التنويع بين الطرائق النشطة التي تضع المتعلم في مركز الحوار والتجريب:
+      </p>
+
+      <div class="card-grid" style="margin-bottom: var(--space-xl);">
+        <article class="assumption-card">
+          <span class="index-tag">طريقة ١</span>
+          <h3 class="sub-heading" style="margin:0;">الحلقات النقاشية والعصف الذهني</h3>
+          <p class="prose" style="margin:0;">تحرر الدارسين من الخجل، وتستثمر خبراتهم المتنوعة في توليد حلول جماعية دون نقد مسبق للأفكار.</p>
+        </article>
+        <article class="assumption-card">
+          <span class="index-tag">طريقة ٢</span>
+          <h3 class="sub-heading" style="margin:0;">دراسة الحالة <bdi dir="ltr">(Case Study)</bdi></h3>
+          <p class="prose" style="margin:0;">عرض موقف مهني أو حياتي حقيقي لتحليله واستنتاج القاعدة منه، مما يحقق التوجه نحو حل المشكلات.</p>
+        </article>
+        <article class="assumption-card">
+          <span class="index-tag">طريقة ٣</span>
+          <h3 class="sub-heading" style="margin:0;">لعب الأدوار <bdi dir="ltr">(Role Play)</bdi></h3>
+          <p class="prose" style="margin:0;">تمثيل مواقف تواصلية (كالتفاوض أو خدمة العملاء أو المقابلة) لاكتساب المهارة في بيئة آمنة.</p>
+        </article>
+        <article class="assumption-card">
+          <span class="index-tag">طريقة ٤</span>
+          <h3 class="sub-heading" style="margin:0;">التعلم التعاوني والمشروعات</h3>
+          <p class="prose" style="margin:0;">توزيع الأدوار داخل مجموعات صغيرة متكاملة لإنجاز منتج ملموس يعزز الانتماء وتقدير الذات.</p>
+        </article>
+      </div>
+
+      <!-- Facilitator Interactive Checklist (Persisted) -->
+      <div class="panel-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+          <div>
+            <span class="badge-emerald">أداة تطبيقية محفوظة</span>
+            <h3 class="sub-heading" style="margin-top:var(--space-xs);">قائمة التحقق لإعداد وتنفيذ جلسة تعليم كبار ناجحة</h3>
+          </div>
+          <span class="badge-brass" id="checklist-score-badge">0 / 6 مكتملة</span>
+        </div>
+        <p class="prose" style="margin-bottom:var(--space-sm);">استخدم هذه القائمة لتقييم جاهزية جلستك التدريبية؛ يتم حفظ اختياراتك تلقائيًا:</p>
+
+        <ul class="checklist-list" id="facilitator-checklist">
+          <!-- Populated dynamically -->
+        </ul>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 6: INTERACTIVE QUIZ & EXERCISES ==================== -->
+    <section id="sec-quiz" class="narrative-section reveal-section">
+      <span class="kicker">المحور السادس — التقويم والتدريب الذاتي</span>
+      <h2 class="section-heading">بنك الأسئلة والتمارين <em>التفاعلية</em> الشاملة</h2>
+      <p class="prose">
+        اختبر فهمك للمفاهيم الأساسية والنظريات وتطبيقاتها. ستتلقى تغذية راجعة تربوية فورية فور اختيار إجابتك في كل تمرين، مع حساب نتيجتك الإجمالية وتفصيل إتقانك.
+      </p>
+
+      <!-- Score Banner -->
+      <div class="score-banner" style="margin-bottom: var(--space-xl);">
+        <div>
+          <span class="badge-emerald" id="quiz-status-badge">جاهز للبدء</span>
+          <h3 class="sub-heading" style="margin-top:var(--space-sm); margin-bottom:var(--space-xs);">
+            النتيجة الحالية: <span id="quiz-score-value" style="font-family:var(--font-mono); color:var(--primary);">0</span> من <span id="quiz-total-value" style="font-family:var(--font-mono);">13</span>
+            (<span id="quiz-percent-value" style="font-family:var(--font-mono);">0%</span>)
+          </h3>
+          <p class="prose" id="quiz-summary-text" style="margin:0; font-size:0.95rem;">
+            أجب عن أسئلة الاختيار من متعدد، وعبارات الصواب والخطأ، ودراسة الحالة لقياس تمكّنك من الملزمة.
+          </p>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" onclick="exportStudySummary()">
+            <i data-lucide="download" style="width:17px;height:17px;" aria-hidden="true"></i>
+            تصدير ملخص التقييم
+          </button>
+          <button type="button" class="btn btn-secondary" id="reset-quiz-btn" onclick="handleResetQuiz(this)">
+            <i data-lucide="rotate-ccw" style="width:17px;height:17px;" aria-hidden="true"></i>
+            إعادة الاختبار
+          </button>
+        </div>
+      </div>
+
+      <!-- Part A: Multiple Choice -->
+      <h3 class="sub-heading">أولًا: أسئلة الاختيار من متعدد (٨ أسئلة)</h3>
+      <div id="mcq-container"></div>
+
+      <!-- Part B: True / False -->
+      <h3 class="sub-heading" style="margin-top: var(--space-xl);">ثانيًا: أسئلة الصواب والخطأ وتصويب المفاهيم (٤ عبارات)</h3>
+      <div id="tf-container"></div>
+
+      <!-- Part C: Applied Case Study -->
+      <h3 class="sub-heading" style="margin-top: var(--space-xl);">ثالثًا: تمرين دراسة حالة تطبيقية (تحليل موقف صفي)</h3>
+      <div id="case-container"></div>
+
+      <p class="prose" id="export-feedback" style="font-size:0.92rem; color:var(--tertiary); font-weight:600; min-height: 1.5rem;"></p>
+    </section>
+
+    <!-- Footer / Sources Note -->
+    <footer class="source-footer">
+      <strong>المرجعية العلمية للملزمة:</strong> بُني هذا الدليل التفاعلي استنادًا إلى الأطر الأكاديمية المعتمدة في مقررات تعليم الكبار وعلم نفس التعلم، وتشمل: نموذج الأندراغوجيا لمالكولم نولز <bdi dir="ltr">(Knowles)</bdi>، وتوصيات منظمة اليونسكو حول تعليم الكبار والتعلم مدى الحياة، وتدرج الحاجات لأبراهام ماسلو <bdi dir="ltr">(Maslow)</bdi>، ونظريات التعلم السلوكية (بافلوف، ثورندايك، سكنر)، ومدرسة الجشطالت (كوهلر)، والبنائية والمعرفية (بياجيه، فيجوتسكي، أوزوبل)، والتعلم الاجتماعي (باندورا)، ودورة التعلم التجريبي لديفيد كولب <bdi dir="ltr">(Kolb)</bdi>، ونموذج إبنجهاوس للذاكرة والنسيان.
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* =================== DATA & CONTENT =================== */
+    const SCENARIOS = {
+      literacy: {
+        title: `محو الأمية الوظيفية`,
+        pedagogy: {
+          heading: `النهج التقليدي (البيداغوجيا)`,
+          points: [
+            `تكرار حروف مجردة بمعزل عن بيئة الدارس اليومية.`,
+            `استخدام نصوص موحدة وموجهة للأطفال مع إلزام الجميع بنفس الإيقاع.`,
+            `تصحيح الأخطاء علنًا بأسلوب تسلطي يسبب الحرج للدارس الكبير.`
+          ]
+        },
+        andragogy: {
+          heading: `النهج التفاعلي (الأندراغوجيا)`,
+          points: [
+            `البدء بكلمات وجمل من واقع العمل والحياة (قراءة الفواتير، الإرشادات الدوائية، العقود).`,
+            `توظيف الطريقة الكلية (الجشطالت) ثم تحليل الكلمات إلى حروف.`,
+            `تشجيع التبادل الحر في بيئة تحترم كرامة المتعلم وتثمن خبرته الحياتية.`
+          ]
+        }
+      },
+      digital: {
+        title: `المهارات الرقمية للموظفين`,
+        pedagogy: {
+          heading: `النهج التقليدي (البيداغوجيا)`,
+          points: [
+            `محاضرة نظرية طويلة تشرح تاريخ الحاسوب ومكونات الشبكات بالتفصيل.`,
+            `امتحان نظري في نهاية الدورة حول المصطلحات التقنية.`,
+            `تجاهل التفاوت الكبير في الخبرات السابقة بين الموظفين.`
+          ]
+        },
+        andragogy: {
+          heading: `النهج التفاعلي (الأندراغوجيا)`,
+          points: [
+            `تشخيص الاحتياجات أولًا ثم التدريب المباشر على مهام العمل اليومية (الجداول والتقارير).`,
+            `تطبيق مشروعات عملية فورية في ورش مصغرة بتعلم الأقران.`,
+            `تقييم الأداء من خلال إنجاز مهمة حقيقية من مهام الموظف.`
+          ]
+        }
+      },
+      craft: {
+        title: `إدارة مشروع حرفي صغير`,
+        pedagogy: {
+          heading: `النهج التقليدي (البيداغوجيا)`,
+          points: [
+            `تدريس معادلات محاسبية أكاديمية معقدة لا تناسب حجم المشروع الصغير.`,
+            `اعتماد المدرس مصدرًا وحيدًا للحلول الجاهزة دون إشراك الحرفيين.`,
+            `تأجيل التطبيق العملي إلى ما بعد انتهاء المنهج النظري.`
+          ]
+        },
+        andragogy: {
+          heading: `النهج التفاعلي (الأندراغوجيا)`,
+          points: [
+            `بناء التدريب حول دراسة حالة واقعية لتسعير منتج وحساب هامش الربح الفعلي.`,
+            `الاستفادة من خبرات الحرفيين أنفسهم في تبادل طرق تقليل الهدر.`,
+            `تطبيق المهارات المالية فورًا على دفاتر مشاريعهم الحقيقية.`
+          ]
+        }
+      },
+      health: {
+        title: `التثقيف الصحي والأسري`,
+        pedagogy: {
+          heading: `النهج التقليدي (البيداغوجيا)`,
+          points: [
+            `تلقين أوامر ونواهٍ طبية بصيغة الوعظ المباشر.`,
+            `تقديم كتيبات مكتظة بالمصطلحات العلمية دون مراعاة السياق الثقافي.`,
+            `عدم فتح المجال لمناقشة العوائق الواقعية التي تواجه الأسرة.`
+          ]
+        },
+        andragogy: {
+          heading: `النهج التفاعلي (الأندراغوجيا)`,
+          points: [
+            `استخدام الحلقات النقاشية ولعب الأدوار لتعديل العادات الغذائية والصحية.`,
+            `ربط المعلومات الصحية بحماية الأسرة وتقليل تكاليف العلاج (دافعية داخلية).`,
+            `تصميم خطة عمل أسرية قابلة للتنفيذ بموارد المنزل المتاحة.`
+          ]
+        }
+      }
+    };
+
+    const MASLOW_TIERS = [
+      {
+        level: `المستوى الأول (القاعدة)`,
+        title: `الحاجات الفسيولوجية والظروف المعيشية`,
+        impact: `الإرهاق البدني بعد يوم عمل طويل، أو سوء الإضاءة والتهوية والجوع في القاعات المسائية، يستهلك طاقة الانتباه ويعطل الذاكرة العاملة لدى المتعلم الكبير.`,
+        action: `إجراء الميسّر: توفير مقاعد مريحة للبالغين، فترات استراحة قصيرة، مرونة في المواعيد، ومراعاة العوامل الصحية والسمعية والبصرية.`
+      },
+      {
+        level: `المستوى الثاني`,
+        title: `الحاجة إلى الأمان النفسي والوظيفي`,
+        impact: `كثير من الدارسين الكبار يحملون قلقًا صامتًا من الفشل أو السخرية أو الخوف من فقدان الوظيفة؛ وإذا شعر الراشد بالتهديد ينسحب من المشاركة أو ينقطع عن البرنامج.`,
+        action: `إجراء الميسّر: بناء ميثاق صفي يقوم على السرية والاحترام، استبدال العقاب والتقويم التنافسي بتغذية راجعة بناءة، وحماية المحاولات الأولية.`
+      },
+      {
+        level: `المستوى الثالث`,
+        title: `الحاجة إلى الانتماء والتقبل الاجتماعي`,
+        impact: `العزلة داخل قاعة التدريب تضعف الاستمرارية؛ بينما يزدهر تعلم الكبار عندما يشعر الدارس بأنه عضو مقدَّر في مجتمع تعلم يتبادل فيه المساندة.`,
+        action: `إجراء الميسّر: توظيف أنشطة التعلم التعاوني، وكسر الجليد في بداية الجلسات، وتعزيز الحوار بين الأقران.`
+      },
+      {
+        level: `المستوى الرابع`,
+        title: `الحاجة إلى التقدير والمكانة`,
+        impact: `يمتلك الراشد كرامة مهنية واجتماعية راسخة؛ فمعاملته كطالب صغير غير عارف تصيبه بالإحباط وتولّد مقاومة صامتة للتعلم.`,
+        action: `إجراء الميسّر: استثمار خبرة المتعلم السابقة، ومنحه فرصًا لقيادة النقاش وعرض تجاربه، والإشادة بكل تقدم حقيقي يحرزه.`
+      },
+      {
+        level: `المستوى الخامس (القمة)`,
+        title: `الحاجة إلى تحقيق الذات`,
+        impact: `عندما تُشبع المستويات الأدنى، يتفرغ الدارس الكبير للإبداع، والبحث الذاتي، وتطوير مشاريع شخصية أو مجتمعية تحقق له الرضا والاكتمال.`,
+        action: `إجراء الميسّر: تشجيع المشروعات الفردية الحرة، وتوجيه المتعلم نحو مصادر التعلم المستمر مدى الحياة.`
+      }
+    ];
+
+    const KOLB_STAGES = [
+      {
+        title: `١. الخبرة الملموسة (Concrete Experience)`,
+        style: `المتعلم المُنغمس بالتجربة (يميل للتفاعل والعمل المباشر)`,
+        description: `نقطة الانطلاق في تعلم الكبار؛ حيث ينخرط الدارس في نشاط واقعي أو محاكاة أو يستدعي تجربة مهنية عاشها بالفعل بدل البدء بتعريفات نظرية جافة.`,
+        example: `مثال في تعليم الكبار: قبل شرح قواعد الميزانية الأسرية، يُطلب من المشاركين استعراض مصروفاتهم الفعلية في الشهر الماضي وتحديد بنود الإنفاق غير المتوقعة.`
+      },
+      {
+        title: `٢. الملاحظة التأملية (Reflective Observation)`,
+        style: `المتعلم التأملي (يميل للمراقبة وتحليل الأسباب من زوايا متعددة)`,
+        description: `يتوقف المتعلم بعد التجربة ليسأل: ماذا حدث؟ ولماذا ظهرت هذه النتيجة؟ يتيح هذا التأمل تحويل الخبرة الخام إلى وعي نقدي ومناقشة جماعية.`,
+        example: `مثال في تعليم الكبار: يناقش الدارسون أسباب العجز الشهري في الحالات المعروضة، ويقارن كل منهم نمط إنفاقه بأنماط زملائه.`
+      },
+      {
+        title: `٣. تكوين المفاهيم المجردة (Abstract Conceptualization)`,
+        style: `المتعلم التنظيري (يميل للمنطق وصياغة القواعد والنماذج)`,
+        description: `هنا يتدخل الميسّر لربط الملاحظات التأملية بالمبادئ العلمية والنظريات المنظمة، فيصوغ المتعلم قاعدة عامة تفسر ما لاحظه.`,
+        example: `مثال في تعليم الكبار: استخلاص قاعدة توزيع الدخل <bdi dir="ltr">(50% / 30% / 20%)</bdi> وتحديد الفرق بين الحاجات الأساسية والكماليات بصورة منهجية.`
+      },
+      {
+        title: `٤. التجريب النشط (Active Experimentation)`,
+        style: `المتعلم البراغماتي العملي (يميل للتطبيق وحل المشكلات فورًا)`,
+        description: `يختبر المتعلم القاعدة الجديدة في موقف جديد أو في خطة عمل واقعية، فتتولد خبرة ملموسة جديدة تدشن دورة تعلم أعمق.`,
+        example: `مثال في تعليم الكبار: يصمم كل مشارك خطة ميزانية لشهره القادم، ثم يعود في اللقاء التالي لمناقشة نتائج تطبيقها الفعلي.`
+      }
+    ];
+
+    const CHECKLIST_ITEMS = [
+      { id: `chk_1`, text: `تهيئة مناخ نفسي ومادي مريح يحترم كرامة الدارسين ويزيل رهبة التقييم السلطوي.` },
+      { id: `chk_2`, text: `تشخيص الاحتياجات والخبرات السابقة للمشاركين قبل البدء بشرح المحتوى.` },
+      { id: `chk_3`, text: `إشراك المتعلمين في صياغة أهداف الجلسة وربطها بمشكلاتهم الحياتية أو المهنية.` },
+      { id: `chk_4`, text: `البدء بخبرة ملموسة أو حالة واقعية (نموذج كولب) قبل تقديم التعميمات النظرية.` },
+      { id: `chk_5`, text: `توفير فرص للممارسة النشطة والتغذية الراجعة الفورية البناءة (قانون الأثر).` },
+      { id: `chk_6`, text: `تضمين خطة للمراجعة المتباعدة والتطبيق العملي بعد انتهاء الجلسة لمقاومة النسيان.` }
+    ];
+
+    const MCQ_QUESTIONS = [
+      {
+        id: `q1`,
+        axis: `الأندراغوجيا`,
+        question: `وفقًا لنموذج مالكولم نولز في الأندراغوجيا، ما التوجه الأساسي الذي يميز تعلم الكبار عن تعلم الصغار؟`,
+        options: [
+          `التمركز حول حفظ المواد الدراسية وتأجيل تطبيقها للمستقبل`,
+          `التمركز حول حل المشكلات الحياتية والحاجة إلى التطبيق الفوري`,
+          `الاعتماد الكلي على المعلم في تحديد جدول التعلم وأساليب التقويم`,
+          `تجاهل الخبرات السابقة للدارس لكونها تعيق التعلم الجديد`
+        ],
+        correct: 1,
+        explanation: `يرتكز نموذج الأندراغوجيا على أن الراشد يتعلم بفعالية عندما ترتبط المعرفة بمشكلات واقعية يمكنه تطبيق حلولها فورًا في عمله وحياته، مع استثمار خبراته السابقة.`
+      },
+      {
+        id: `q2`,
+        axis: `تعليم الكبار`,
+        question: `كيف تنظر منظمة اليونسكو إلى مفهوم تعليم الكبار في العصر الحديث؟`,
+        options: [
+          `يقتصر على برامج محو الأمية الأبجدية للمتسربين من المرحلة الابتدائية`,
+          `يركز فقط على التأهيل الحرفي لمن هم دون سن الثلاثين`,
+          `منظومة شاملة للتعليم المستمر مدى الحياة تنمي الجوانب المعرفية والمهنية والاجتماعية`,
+          `عملية تدريب مؤقتة تنتهي بمجرد الحصول على شهادة التخرج`
+        ],
+        correct: 2,
+        explanation: `توسع مفهوم تعليم الكبار لدى اليونسكو ليشمل التعليم المستمر والتعلم مدى الحياة بوصفه حقًا وأداة للتنمية الشاملة والتمكين المهني والثقافي.`
+      },
+      {
+        id: `q3`,
+        axis: `شروط التعلم`,
+        question: `أي العبارات الآتية تمثل التعريف العلمي الدقيق لمفهوم «التعلم» في علم النفس؟`,
+        options: [
+          `أي تغير طارئ في السلوك حتى لو كان ناتجًا عن التعب أو تناول منبهات`,
+          `التغيرات الفسيولوجية التلقائية التي يسببها النضج البيولوجي وحده`,
+          `تغير شبه دائم في السلوك أو البنية المعرفية ناتج عن الممارسة والخبرة المعززة`,
+          `القدرة الفطرية على استرجاع الأفعال المنعكسة دون أي تدريب`
+        ],
+        correct: 2,
+        explanation: `يميز علماء النفس التعلم بكونه تغيرًا شبه دائم ناتجًا عن الخبرة والممارسة، مستبعدين التغيرات المؤقتة (كالإعياء) والتغيرات الفطرية الصرفة (كالنضج البيولوجي).`
+      },
+      {
+        id: `q4`,
+        axis: `النظريات السلوكية`,
+        question: `عندما يخشى متعلم كبير دخول قاعة التدريب بسبب ذكريات عقاب مدرسي قديمة، ثم يزول قلقه تدريجيًا بفضل دفء الميسّر وتشجيعه، فإن ذلك يفسر وفق نظرية:`,
+        options: [
+          `الاشتراط الكلاسيكي وإطفاء الاستجابة الشرطية (بافلوف)`,
+          `التمثل والمواءمة المعرفية (جان بياجيه)`,
+          `التجريب النشط (ديفيد كولب)`,
+          `منطقة النمو القريب (فيجوتسكي)`
+        ],
+        correct: 0,
+        explanation: `ارتبطت القاعة سابقًا بمثير منفر (العقاب) فنشأ خوف شرطي؛ وعند تكرار الحضور في بيئة آمنة خالية من العقاب يحدث انطفاء للاستجابة القلقة ويُبنى ارتباط إيجابي جديد.`
+      },
+      {
+        id: `q5`,
+        axis: `النظريات السلوكية`,
+        question: `ينص «قانون الأثر» عند إدوارد ثورندايك على أن الرابطة بين المثير والاستجابة تقوى إذا:`,
+        options: [
+          `تكررت الاستجابة آليًا دون معرفة نتيجتها`,
+          `تبع الاستجابة حالة من الرضا والارتياح والتعزيز`,
+          `تأخر تقديم المعلومة لعدة أسابيع`,
+          `اعتمد المتعلم على الحفظ الصم دون فهم`
+        ],
+        correct: 1,
+        explanation: `قانون الأثر يؤكد أن السلوك المتبوع بنتائج سارة ومشبعة يترسخ ويميل للتكرار، بينما يضعف السلوك المتبوع بالضيق أو الفشل غير المعالج.`
+      },
+      {
+        id: `q6`,
+        axis: `النظريات المعرفية`,
+        question: `تستند «الطريقة الكلية» في تعليم القراءة للكبار (البدء بجملة ذات معنى ثم تحليلها إلى كلمات وحروف) إلى مبادئ:`,
+        options: [
+          `مدرسة الجشطالت والتعلم بالاستبصار`,
+          `التكرار الآلي في السلوكية المبكرة`,
+          `تدرج الحاجات الفسيولوجية لماسلو`,
+          `العمليات الحركية الصرفة`
+        ],
+        correct: 0,
+        explanation: `تؤكد مدرسة الجشطالت أن الإدراك الإنساني يبدأ بالكل ذي المعنى قبل الأجزاء، مما يجعل تعلم الراشد أسرع وأرسخ حين يقرأ جملة تعبر عن واقعه.`
+      },
+      {
+        id: `q7`,
+        axis: `التعلم الاجتماعي`,
+        question: `وفقًا لنظرية التعلم الاجتماعي عند ألبرت باندورا، ما الترتيب الصحيح لعمليات التعلم بالملاحظة؟`,
+        options: [
+          `الدافعية ← الاحتفاظ ← الانتباه ← الاستعادة الحركية`,
+          `الانتباه ← الاحتفاظ ← الاستعادة الحركية ← الدافعية`,
+          `الاستعادة الحركية ← الانتباه ← الدافعية ← الاحتفاظ`,
+          `الاحتفاظ ← الدافعية ← الانتباه ← الاستعادة الحركية`
+        ],
+        correct: 1,
+        explanation: `يتطلب التعلم بالنمذجة أولًا الانتباه للنموذج، ثم الاحتفاظ العقلي بالخطوات، ثم القدرة على الاستعادة الحركية للأداء، وأخيرًا وجود دافعية تدفع لتنفيذه.`
+      },
+      {
+        id: `q8`,
+        axis: `الذاكرة والنسيان`,
+        question: `استنادًا إلى منحنى إبنجهاوس للنسيان، ما الإجراء التربوي الأنجع لتقليل الفاقد المعرفي بعد الجلسة التدريبية؟`,
+        options: [
+          `حشد كل المعلومات في محاضرة واحدة مدتها أربع ساعات متواصلة`,
+          `الاقتصار على القراءة الصامتة مرة واحدة قبل الاختبار`,
+          `ربط المعرفة الجديدة بخبرة الدارس وتطبيق المراجعة المتباعدة خلال الأيام الأولى`,
+          `منع المتعلمين من مناقشة المحتوى فيما بينهم`
+        ],
+        correct: 2,
+        explanation: `تحدث ذروة النسيان في الساعات والأيام الأولى؛ ولذلك يرفع التعلم ذو المعنى والمراجعة المتباعدة المنظمة منحنى الاحتفاظ بصورة حاسمة.`
+      }
+    ];
+
+    const TF_QUESTIONS = [
+      {
+        id: `tf1`,
+        axis: `الذاكرة والتعلم`,
+        statement: `تتناقص قدرة الإنسان تمامًا على التعلم بعد سن الأربعين بحيث يستحيل عليه اكتساب مهارات رقمية أو لغوية جديدة.`,
+        isTrue: false,
+        explanation: `خطأ علمي شائع: قد تنخفض سرعة الاستجابة الحركية أو الحفظ الآلي قليلًا مع التقدم في العمر، لكن القدرة على الفهم والاستبصار وربط الخبرات تظل عالية جدًا إذا مُنح الكبير وقتًا مناسبًا ومنهجًا ذا معنى.`
+      },
+      {
+        id: `tf2`,
+        axis: `الأندراغوجيا`,
+        statement: `يُعدّ وجود خبرة مهنية وحياتية سابقة لدى المتعلم الكبير موردًا تعليميًا ثريًا ينبغي أن ينطلق منه الميسّر في الحوار الصفي.`,
+        isTrue: true,
+        explanation: `صواب: هذا أحد الأعمدة الأساسية في نموذج نولز للأندراغوجيا؛ مع مراعاة تفكيك أي عادات أو مفاهيم مغلوطة قديمة بلطف واحترام.`
+      },
+      {
+        id: `tf3`,
+        axis: `دورة كولب`,
+        statement: `في دورة كولب للتعلم التجريبي، يقتصر التعلم الفعال على مرحلتي الخبرة الملموسة والتجريب النشط دون حاجة للملاحظة التأملية.`,
+        isTrue: false,
+        explanation: `خطأ: تتكامل الدورة بأربع مراحل لا غنى عن أي منها؛ فبدون الملاحظة التأملية وتكوين المفاهيم المجردة يتحول النشاط إلى ممارسة آلية لا تنتج فهمًا قابلًا للتعميم.`
+      },
+      {
+        id: `tf4`,
+        axis: `شروط التعلم`,
+        statement: `لا يكفي التكرار وحده لإحداث تعلم فعال ما لم يقترن بالتعزيز والتغذية الراجعة التصحيحية.`,
+        isTrue: true,
+        explanation: `صواب: التكرار غير الموجه يرسخ الأخطاء نفسها؛ لذا تشير قوانين ثورندايك وسكنر إلى أن الممارسة المعززة والمصححة هي التي تضمن الإتقان.`
+      }
+    ];
+
+    const CASE_EXERCISE = {
+      id: `case1`,
+      axis: `تطبيق متكامل`,
+      scenario: `في برنامج مسائي لتطوير مهارات التجار الصغار، لاحظتَ أن «سالم» (٤٨ عامًا، تاجر متمرس منذ عشرين عامًا) يلتزم الصمت التام، ويرفض المشاركة في التمارين الحسابية المكتوبة على السبورة، بل همس لزميله أنه «نسي الدراسة منذ زمن ويخشى الإحراج». كيف تتصرف وفق مبادئ الأندراغوجيا وهرم ماسلو؟`,
+      options: [
+        `إجباره بلطف على الوقوف أمام السبورة لحل مسألة مباشرة حتى يكسر حاجز الخوف سريعًا.`,
+        `إشراكه في حل مشكلة تسعير واقعية ضمن مجموعة ثنائية هادئة، وتقدير خبرته التجارية أولًا قبل طلب أي كتابة فردية علنية.`,
+        `إعفاؤه من كل الأنشطة العملية والاكتفاء بإعطائه ملزمة ورقية يذاكرها في المنزل بمفرده.`
+      ],
+      correct: 1,
+      explanation: `الاختيار (٢) يحقق الأمان النفسي وتقدير الذات (ماسلو)، ويوظف خبرته التجارية الغنية موردًا للتعلم (نولز)، ويقلل الاستجابة القلقة المرتبطة بالسبورة (الإطفاء الشرطي) داخل مجموعة صغيرة داعمة.`
+    };
+
+    /* =================== STATE & API SHIM =================== */
+    let appState = {
+      activeScenario: `literacy`,
+      selectedMaslow: 4,
+      selectedKolb: 0,
+      thorndike: { readiness: 70, exercise: 65, effect: 80 },
+      retentionMode: `compare`,
+      theoryFilter: `all`,
+      checklist: {},
+      quizAnswers: {}
+    };
+
+    let radarChartInstance = null;
+    let thorndikeChartInstance = null;
+    let ebbinghausChartInstance = null;
+
+    function getCssToken(tokenName) {
+      return getComputedStyle(document.documentElement).getPropertyValue(tokenName).trim();
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Graceful fallback in non-host preview
+        }
+      }
+      updateGlobalProgress();
+    }
+
+    /* =================== SECTION 1: SCENARIO COMPARISON =================== */
+    function renderScenario() {
+      const container = document.getElementById(`scenario-output`);
+      if (!container) return;
+      const item = SCENARIOS[appState.activeScenario] || SCENARIOS.literacy;
+      container.innerHTML = `
+        <article class="panel-elevated">
+          <span class="index-tag">البيداغوجيا (تعليم الصغار)</span>
+          <h4 class="sub-heading" style="margin-top:var(--space-sm);">${item.pedagogy.heading}</h4>
+          <ul style="margin:0; padding-right:1.25rem; display:grid; gap:var(--space-sm);">
+            ${item.pedagogy.points.map(p => `<li>${p}</li>`).join(``)}
+          </ul>
+        </article>
+        <article class="panel-elevated" style="border-color: var(--emerald-border);">
+          <span class="badge-emerald">الأندراغوجيا (تعليم الكبار)</span>
+          <h4 class="sub-heading" style="margin-top:var(--space-sm);">${item.andragogy.heading}</h4>
+          <ul style="margin:0; padding-right:1.25rem; display:grid; gap:var(--space-sm);">
+            ${item.andragogy.points.map(p => `<li>${p}</li>`).join(``)}
+          </ul>
+        </article>
+      `;
+    }
+
+    function selectScenario(key, btnEl) {
+      appState.activeScenario = key;
+      const group = document.getElementById(`scenario-buttons`);
+      if (group) {
+        group.querySelectorAll(`button`).forEach(btn => {
+          btn.classList.remove(`is-active`);
+          btn.setAttribute(`aria-pressed`, `false`);
+        });
+      }
+      if (btnEl) {
+        btnEl.classList.add(`is-active`);
+        btnEl.setAttribute(`aria-pressed`, `true`);
+      }
+      renderScenario();
+      persistState();
+    }
+
+    /* =================== SECTION 2: MASLOW INTERACTIVE SVG =================== */
+    function renderMaslowDetail() {
+      const box = document.getElementById(`maslow-detail`);
+      if (!box) return;
+      const tier = MASLOW_TIERS[appState.selectedMaslow] || MASLOW_TIERS[4];
+      box.innerHTML = `
+        <span class="badge-brass">${tier.level}</span>
+        <h4 class="sub-heading" style="margin-top:var(--space-sm);">${tier.title}</h4>
+        <p class="prose" style="margin-bottom:var(--space-md);"><strong>أثره على المتعلم الكبير:</strong> ${tier.impact}</p>
+        <div style="background:var(--tertiary-container); padding:var(--space-md); border-radius:var(--rounded); border-right:4px solid var(--tertiary); color:var(--on-tertiary-container);">
+          <strong>${tier.action}</strong>
+        </div>
+      `;
+      for (let i = 0; i < 5; i++) {
+        const el = document.getElementById(`maslow-tier-${i}`);
+        if (el) {
+          el.classList.toggle(`is-selected`, i === appState.selectedMaslow);
+        }
+      }
+    }
+
+    function handleSvgKey(evt, fn, arg) {
+      if (evt && (evt.key === `Enter` || evt.key === ` `)) {
+        evt.preventDefault();
+        fn(arg);
+      }
+    }
+
+    function selectMaslow(index) {
+      appState.selectedMaslow = index;
+      renderMaslowDetail();
+      persistState();
+    }
+
+    /* =================== SECTION 3: CHARTS & THORNDIKE LAB =================== */
+    function buildRadarChart() {
+      const canvas = document.getElementById(`theoriesRadarChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const c1 = getCssToken(`--data-1`);
+      const c2 = getCssToken(`--data-2`);
+      const c3 = getCssToken(`--data-3`);
+      const f1 = getCssToken(`--radar-fill-1`);
+      const f2 = getCssToken(`--radar-fill-2`);
+      const f3 = getCssToken(`--radar-fill-3`);
+      const ink = getCssToken(`--on-surface`);
+      const gridColor = getCssToken(`--outline-variant`);
+
+      const datasets = [
+        {
+          key: `behavior`,
+          label: `المدرسة السلوكية`,
+          data: [3, 3, 4, 10, 6],
+          borderColor: c1,
+          backgroundColor: f1,
+          borderWidth: 2.5,
+          pointRadius: 3
+        },
+        {
+          key: `construct`,
+          label: `البنائية والمعرفية والجشطالت`,
+          data: [9, 10, 10, 6, 9.5],
+          borderColor: c2,
+          backgroundColor: f2,
+          borderWidth: 2.5,
+          pointRadius: 3
+        },
+        {
+          key: `social`,
+          label: `التعلم الاجتماعي (باندورا)`,
+          data: [7, 8, 7, 8, 8.5],
+          borderColor: c3,
+          backgroundColor: f3,
+          borderWidth: 2.5,
+          pointRadius: 3
+        }
+      ];
+
+      const filtered = appState.theoryFilter === `all`
+        ? datasets
+        : datasets.filter(d => d.key === appState.theoryFilter);
+
+      if (radarChartInstance) radarChartInstance.destroy();
+      radarChartInstance = new Chart(canvas, {
+        type: `radar`,
+        data: {
+          labels: [
+            `استقلالية المتعلم`,
+            `توظيف الخبرة السابقة`,
+            `الفهم والاستبصار الكلي`,
+            `التعزيز المباشر`,
+            `الملاءمة لتعليم الكبار`
+          ],
+          datasets: filtered
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: `bottom`,
+              labels: {
+                color: ink,
+                font: { family: `IBM Plex Sans Arabic`, size: 12, weight: `600` }
+              }
+            }
+          },
+          scales: {
+            r: {
+              min: 0,
+              max: 10,
+              ticks: { stepSize: 2, display: false },
+              grid: { color: gridColor },
+              angleLines: { color: gridColor },
+              pointLabels: {
+                color: ink,
+                font: { family: `IBM Plex Sans Arabic`, size: 11.5, weight: `600` }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function toggleTheorySeries(filterKey, btnEl) {
+      appState.theoryFilter = filterKey;
+      const row = document.getElementById(`theory-filter-row`);
+      if (row) {
+        row.querySelectorAll(`button`).forEach(btn => {
+          btn.classList.remove(`is-active`);
+          btn.setAttribute(`aria-pressed`, `false`);
+        });
+      }
+      if (btnEl) {
+        btnEl.classList.add(`is-active`);
+        btnEl.setAttribute(`aria-pressed`, `true`);
+      }
+      buildRadarChart();
+      persistState();
+    }
+
+    function renderThorndikeLab() {
+      const sR = document.getElementById(`slider-readiness`);
+      const sX = document.getElementById(`slider-exercise`);
+      const sE = document.getElementById(`slider-effect`);
+      if (!sR || !sX || !sE) return;
+
+      const r = Number(sR.value);
+      const x = Number(sX.value);
+      const e = Number(sE.value);
+      appState.thorndike = { readiness: r, exercise: x, effect: e };
+
+      const vR = document.getElementById(`val-readiness`);
+      const vX = document.getElementById(`val-exercise`);
+      const vE = document.getElementById(`val-effect`);
+      if (vR) vR.textContent = `${r}%`;
+      if (vX) vX.textContent = `${x}%`;
+      if (vE) vE.textContent = `${e}%`;
+
+      const sessions = [`ج١`, `ج٢`, `ج٣`, `ج٤`, `ج٥`, `ج٦`, `ج٧`, `ج٨`, `ج٩`, `ج١٠`];
+      const mastery = [];
+      const errors = [];
+
+      const factor = (r * 0.30 + x * 0.32 + e * 0.38) / 100;
+      for (let i = 1; i <= 10; i++) {
+        const mVal = Math.min(98, Math.round((15 + 83 * (1 - Math.exp(-0.34 * factor * i))) * 10) / 10);
+        const errVal = Math.max(4, Math.round((92 - mVal * 0.88) * 10) / 10);
+        mastery.push(mVal);
+        errors.push(errVal);
+      }
+
+      const insightEl = document.getElementById(`thorndike-insight`);
+      if (insightEl) {
+        if (r < 45) {
+          insightEl.textContent = `تنبيه تربوي (قانون الاستعداد): انخفاض التهيئة النفسية يجعل التدريب مرهقًا ومصدر ضيق للمتعلم الكبير رغم التكرار.`;
+        } else if (e < 45) {
+          insightEl.textContent = `تنبيه تربوي (قانون الأثر): غياب التعزيز الفوري يبطئ تثبيت الاستجابات الصحيحة ويبقي معدل الأخطاء مرتفعًا.`;
+        } else if (factor >= 0.78) {
+          insightEl.textContent = `نتيجة مثالية: تكامل الاستعداد والممارسة والتعزيز الفوري يرفع الإتقان إلى ${mastery[9]}% في الجلسة العاشرة.`;
+        } else {
+          insightEl.textContent = `أداء متوسط (${mastery[9]}% إتقان نهائي): رفع انتظام الممارسة أو تحسين التغذية الراجعة يسرّع منحنى التعلم.`;
+        }
+      }
+
+      const canvas = document.getElementById(`thorndikeChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+      const c2 = getCssToken(`--data-2`);
+      const c1 = getCssToken(`--data-1`);
+      const ink = getCssToken(`--on-surface`);
+      const gridColor = getCssToken(`--outline-variant`);
+
+      if (thorndikeChartInstance) {
+        thorndikeChartInstance.data.datasets[0].data = mastery;
+        thorndikeChartInstance.data.datasets[1].data = errors;
+        thorndikeChartInstance.update();
+      } else {
+        thorndikeChartInstance = new Chart(canvas, {
+          type: `line`,
+          data: {
+            labels: sessions,
+            datasets: [
+              {
+                label: `نسبة الإتقان (%)`,
+                data: mastery,
+                borderColor: c2,
+                backgroundColor: c2,
+                borderWidth: 2.5,
+                tension: 0.35,
+                pointRadius: 3
+              },
+              {
+                label: `مؤشر الأخطاء (%)`,
+                data: errors,
+                borderColor: c1,
+                backgroundColor: c1,
+                borderDash: [5, 4],
+                borderWidth: 2,
+                tension: 0.35,
+                pointRadius: 2.5
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: `bottom`,
+                labels: {
+                  color: ink,
+                  font: { family: `IBM Plex Sans Arabic`, size: 11.5, weight: `600` }
+                }
+              }
+            },
+            scales: {
+              y: {
+                min: 0,
+                max: 100,
+                grid: { color: gridColor },
+                ticks: { color: ink, font: { family: `IBM Plex Mono`, size: 11 } }
+              },
+              x: {
+                grid: { display: false },
+                ticks: { color: ink, font: { family: `IBM Plex Sans Arabic`, size: 11 } }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    function updateThorndikeLab() {
+      renderThorndikeLab();
+      persistState();
+    }
+
+    /* =================== SECTION 4: KOLB & EBBINGHAUS =================== */
+    function renderKolbDetail() {
+      const box = document.getElementById(`kolb-detail`);
+      if (!box) return;
+      const stage = KOLB_STAGES[appState.selectedKolb] || KOLB_STAGES[0];
+      box.innerHTML = `
+        <span class="badge-emerald">${stage.style}</span>
+        <h4 class="sub-heading" style="margin-top:var(--space-sm);">${stage.title}</h4>
+        <p class="prose" style="margin-bottom:var(--space-md);">${stage.description}</p>
+        <div style="background:var(--primary-container); padding:var(--space-md); border-radius:var(--rounded); border-right:4px solid var(--primary); color:var(--on-surface);">
+          ${stage.example}
+        </div>
+      `;
+      for (let i = 0; i < 4; i++) {
+        const el = document.getElementById(`kolb-node-${i}`);
+        if (el) el.classList.toggle(`is-selected`, i === appState.selectedKolb);
+      }
+    }
+
+    function selectKolb(index) {
+      appState.selectedKolb = index;
+      renderKolbDetail();
+      persistState();
+    }
+
+    function buildEbbinghausChart() {
+      const canvas = document.getElementById(`ebbinghausChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+      const c2 = getCssToken(`--data-2`);
+      const cCtx = getCssToken(`--data-context`);
+      const c1 = getCssToken(`--data-1`);
+      const ink = getCssToken(`--on-surface`);
+      const gridColor = getCssToken(`--outline-variant`);
+
+      const labels = [`انتهاء الجلسة`, `اليوم ١`, `اليوم ٣`, `اليوم ٧`, `اليوم ١٤`, `اليوم ٣٠`];
+      const decaySeries = {
+        label: `حفظ آلي دون مراجعة`,
+        data: [100, 42, 28, 22, 18, 15],
+        borderColor: appState.retentionMode === `decay` ? c1 : cCtx,
+        backgroundColor: cCtx,
+        borderWidth: appState.retentionMode === `decay` ? 3 : 2,
+        borderDash: [5, 4],
+        tension: 0.35,
+        pointRadius: 3.5
+      };
+      const spacedSeries = {
+        label: `التعلم ذو المعنى + المراجعة المتباعدة`,
+        data: [100, 88, 86, 85, 84, 82],
+        borderColor: c2,
+        backgroundColor: c2,
+        borderWidth: 3,
+        tension: 0.3,
+        pointRadius: 4
+      };
+
+      let datasets = [spacedSeries, decaySeries];
+      if (appState.retentionMode === `decay`) datasets = [decaySeries];
+      if (appState.retentionMode === `spaced`) datasets = [spacedSeries];
+
+      if (ebbinghausChartInstance) ebbinghausChartInstance.destroy();
+      ebbinghausChartInstance = new Chart(canvas, {
+        type: `line`,
+        data: { labels, datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: `bottom`,
+              labels: {
+                color: ink,
+                font: { family: `IBM Plex Sans Arabic`, size: 12, weight: `600` }
+              }
+            }
+          },
+          scales: {
+            y: {
+              min: 0,
+              max: 105,
+              title: {
+                display: true,
+                text: `نسبة الاحتفاظ التقريبية (%)`,
+                color: ink,
+                font: { family: `IBM Plex Sans Arabic`, size: 12, weight: `600` }
+              },
+              grid: { color: gridColor },
+              ticks: { color: ink, font: { family: `IBM Plex Mono`, size: 11 } }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { color: ink, font: { family: `IBM Plex Sans Arabic`, size: 11.5 } }
+            }
+          }
+        }
+      });
+    }
+
+    function setRetentionMode(mode, btnEl) {
+      appState.retentionMode = mode;
+      const parent = btnEl ? btnEl.parentElement : null;
+      if (parent) {
+        parent.querySelectorAll(`button`).forEach(btn => {
+          btn.classList.remove(`is-active`);
+          btn.setAttribute(`aria-pressed`, `false`);
+        });
+      }
+      if (btnEl) {
+        btnEl.classList.add(`is-active`);
+        btnEl.setAttribute(`aria-pressed`, `true`);
+      }
+      buildEbbinghausChart();
+      persistState();
+    }
+
+    /* =================== SECTION 5: FACILITATOR CHECKLIST =================== */
+    function renderChecklist() {
+      const list = document.getElementById(`facilitator-checklist`);
+      const badge = document.getElementById(`checklist-score-badge`);
+      if (!list) return;
+
+      let checkedCount = 0;
+      list.innerHTML = CHECKLIST_ITEMS.map(item => {
+        const checked = Boolean(appState.checklist[item.id]);
+        if (checked) checkedCount++;
+        return `
+          <li>
+            <label class="checklist-item ${checked ? `is-checked` : ``}" for="${item.id}">
+              <input type="checkbox" id="${item.id}" ${checked ? `checked` : ``} onchange="toggleChecklistItem('${item.id}', this.checked)">
+              <span>${item.text}</span>
+            </label>
+          </li>
+        `;
+      }).join(``);
+
+      if (badge) {
+        badge.textContent = `${checkedCount} / ${CHECKLIST_ITEMS.length} مكتملة`;
+      }
+    }
+
+    function toggleChecklistItem(id, isChecked) {
+      appState.checklist[id] = Boolean(isChecked);
+      renderChecklist();
+      persistState();
+    }
+
+    /* =================== SECTION 6: INTERACTIVE QUIZ ENGINE =================== */
+    function renderQuiz() {
+      const mcqWrap = document.getElementById(`mcq-container`);
+      const tfWrap = document.getElementById(`tf-container`);
+      const caseWrap = document.getElementById(`case-container`);
+
+      if (mcqWrap) {
+        mcqWrap.innerHTML = MCQ_QUESTIONS.map((q, idx) => {
+          const chosen = appState.quizAnswers[q.id];
+          const answered = typeof chosen === `number`;
+          const isRight = answered && chosen === q.correct;
+          return `
+            <article class="quiz-card">
+              <div class="quiz-q-header">
+                <span class="index-tag">سؤال ${idx + 1}</span>
+                <span class="badge-brass">${q.axis}</span>
+              </div>
+              <h4 class="quiz-q-title">${q.question}</h4>
+              <div class="quiz-options">
+                ${q.options.map((opt, optIdx) => {
+                  let cls = `quiz-opt-btn`;
+                  if (answered) {
+                    if (optIdx === q.correct) cls += ` is-correct`;
+                    else if (optIdx === chosen) cls += ` is-wrong`;
+                  }
+                  return `
+                    <button type="button" class="${cls}" onclick="answerMCQ('${q.id}', ${optIdx})">
+                      <span>${opt}</span>
+                      ${answered && optIdx === q.correct ? `<span>✓</span>` : ``}
+                      ${answered && optIdx === chosen && optIdx !== q.correct ? `<span>✕</span>` : ``}
+                    </button>
+                  `;
+                }).join(``)}
+              </div>
+              <div class="quiz-feedback ${answered ? `is-visible ${isRight ? `is-correct` : `is-wrong`}` : ``}">
+                <strong>${isRight ? `إجابة صحيحة:` : `توضيح تربوي:`}</strong> ${q.explanation}
+              </div>
+            </article>
+          `;
+        }).join(``);
+      }
+
+      if (tfWrap) {
+        tfWrap.innerHTML = TF_QUESTIONS.map((q, idx) => {
+          const chosen = appState.quizAnswers[q.id];
+          const answered = typeof chosen === `boolean`;
+          const isRight = answered && chosen === q.isTrue;
+          const opts = [
+            { label: `عبارة صحيحة`, val: true },
+            { label: `عبارة خاطئة`, val: false }
+          ];
+          return `
+            <article class="quiz-card">
+              <div class="quiz-q-header">
+                <span class="index-tag">عبارة ${idx + 1}</span>
+                <span class="badge-emerald">${q.axis}</span>
+              </div>
+              <h4 class="quiz-q-title">${q.statement}</h4>
+              <div class="two-col-equal">
+                ${opts.map(opt => {
+                  let cls = `quiz-opt-btn`;
+                  if (answered) {
+                    if (opt.val === q.isTrue) cls += ` is-correct`;
+                    else if (opt.val === chosen) cls += ` is-wrong`;
+                  }
+                  return `
+                    <button type="button" class="${cls}" onclick="answerTF('${q.id}', ${opt.val})">
+                      <span>${opt.label}</span>
+                    </button>
+                  `;
+                }).join(``)}
+              </div>
+              <div class="quiz-feedback ${answered ? `is-visible ${isRight ? `is-correct` : `is-wrong`}` : ``}">
+                <strong>${isRight ? `أحسنت:` : `تصحيح المفهوم:`}</strong> ${q.explanation}
+              </div>
+            </article>
+          `;
+        }).join(``);
+      }
+
+      if (caseWrap) {
+        const chosen = appState.quizAnswers[CASE_EXERCISE.id];
+        const answered = typeof chosen === `number`;
+        const isRight = answered && chosen === CASE_EXERCISE.correct;
+        caseWrap.innerHTML = `
+          <article class="quiz-card" style="border-color: var(--featured-border);">
+            <div class="quiz-q-header">
+              <span class="index-tag">تحليل حالة</span>
+              <span class="badge-brass">${CASE_EXERCISE.axis}</span>
+            </div>
+            <p class="prose" style="font-weight:600;">${CASE_EXERCISE.scenario}</p>
+            <div class="quiz-options">
+              ${CASE_EXERCISE.options.map((opt, optIdx) => {
+                let cls = `quiz-opt-btn`;
+                if (answered) {
+                  if (optIdx === CASE_EXERCISE.correct) cls += ` is-correct`;
+                  else if (optIdx === chosen) cls += ` is-wrong`;
+                }
+                return `
+                  <button type="button" class="${cls}" onclick="answerMCQ('${CASE_EXERCISE.id}', ${optIdx})">
+                    <span>${opt}</span>
+                  </button>
+                `;
+              }).join(``)}
+            </div>
+            <div class="quiz-feedback ${answered ? `is-visible ${isRight ? `is-correct` : `is-wrong`}` : ``}">
+              <strong>${isRight ? `قرار تربوي سليم:` : `التحليل الأندراغوجي الأدق:`}</strong> ${CASE_EXERCISE.explanation}
+            </div>
+          </article>
+        `;
+      }
+
+      updateQuizSummary();
+    }
+
+    function answerMCQ(qId, optionIdx) {
+      appState.quizAnswers[qId] = optionIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function answerTF(qId, boolVal) {
+      appState.quizAnswers[qId] = boolVal;
+      renderQuiz();
+      persistState();
+    }
+
+    function computeQuizStats() {
+      let score = 0;
+      let answered = 0;
+      const total = MCQ_QUESTIONS.length + TF_QUESTIONS.length + 1;
+
+      MCQ_QUESTIONS.forEach(q => {
+        const val = appState.quizAnswers[q.id];
+        if (typeof val === `number`) {
+          answered++;
+          if (val === q.correct) score++;
+        }
+      });
+      TF_QUESTIONS.forEach(q => {
+        const val = appState.quizAnswers[q.id];
+        if (typeof val === `boolean`) {
+          answered++;
+          if (val === q.isTrue) score++;
+        }
+      });
+      const caseVal = appState.quizAnswers[CASE_EXERCISE.id];
+      if (typeof caseVal === `number`) {
+        answered++;
+        if (caseVal === CASE_EXERCISE.correct) score++;
+      }
+
+      return { score, answered, total };
+    }
+
+    function updateQuizSummary() {
+      const { score, answered, total } = computeQuizStats();
+      const pct = Math.round((score / total) * 100);
+
+      const scoreEl = document.getElementById(`quiz-score-value`);
+      const totalEl = document.getElementById(`quiz-total-value`);
+      const pctEl = document.getElementById(`quiz-percent-value`);
+      const badgeEl = document.getElementById(`quiz-status-badge`);
+      const textEl = document.getElementById(`quiz-summary-text`);
+
+      if (scoreEl) scoreEl.textContent = String(score);
+      if (totalEl) totalEl.textContent = String(total);
+      if (pctEl) pctEl.textContent = `${pct}%`;
+
+      if (badgeEl && textEl) {
+        if (answered === 0) {
+          badgeEl.textContent = `جاهز للبدء`;
+          textEl.textContent = `أجب عن أسئلة الاختيار من متعدد، وعبارات الصواب والخطأ، ودراسة الحالة لقياس تمكّنك من الملزمة.`;
+        } else if (answered < total) {
+          badgeEl.textContent = `قيد الإنجاز (${answered} من ${total})`;
+          textEl.textContent = `واصل الإجابة عن بقية التمارين؛ لقد حققت حتى الآن ${score} إجابات صحيحة من أصل ${answered} مجاب عنها.`;
+        } else if (pct >= 85) {
+          badgeEl.textContent = `إتقان متميز`;
+          textEl.textContent = `ممتاز! أتممت جميع التمارين بدرجة عالية تعكس استيعابًا راسخًا لفلسفة تعليم الكبار وقوانين علم نفس التعلم.`;
+        } else if (pct >= 60) {
+          badgeEl.textContent = `مستوى جيد`;
+          textEl.textContent = `أداء جيد! راجع التوضيحات التربوية للأسئلة التي أخطأت فيها لترسيخ الفروق الدقيقة بين النظريات.`;
+        } else {
+          badgeEl.textContent = `يحتاج إلى مراجعة`;
+          textEl.textContent = `فرصة رائعة للمراجعة؛ تفحّص المحورين الأول والثالث ثم أعد المحاولة لتثبيت المفاهيم الأساسية.`;
+        }
+      }
+      updateGlobalProgress();
+    }
+
+    function handleResetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `اضغط مرة أخرى لتأكيد الإعادة`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" style="width:17px;height:17px;" aria-hidden="true"></i> إعادة الاختبار`;
+      appState.quizAnswers = {};
+      renderQuiz();
+      if (window.lucide) window.lucide.createIcons();
+      persistState();
+    }
+
+    function exportStudySummary() {
+      const { score, answered, total } = computeQuizStats();
+      const pct = Math.round((score / total) * 100);
+      const checkedCount = CHECKLIST_ITEMS.filter(i => appState.checklist[i.id]).length;
+
+      const report = [
+        `ملخص التقييم الذاتي — ملزمة تعليم الكبار وعلم نفس التعلم`,
+        `====================================================`,
+        `الأسئلة المجاب عنها: ${answered} من ${total}`,
+        `الإجابات الصحيحة: ${score} من ${total} (${pct}%)`,
+        `حقيبة الميسر المكتملة: ${checkedCount} من ${CHECKLIST_ITEMS.length}`,
+        `إعدادات مختبر ثورندايك الحالية: الاستعداد ${appState.thorndike.readiness}% | التدريب ${appState.thorndike.exercise}% | الأثر ${appState.thorndike.effect}%`
+      ].join(`\n`);
+
+      const msg = document.getElementById(`export-feedback`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: report,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `adult-learning-summary.txt`
+        });
+        if (msg) msg.textContent = `تم تصدير ملخص التقييم بنجاح بصيغة نصية.`;
+      } else if (msg) {
+        msg.textContent = `النتيجة المحسوبة: ${score} من ${total} (${pct}%) — التصدير متاح داخل بيئة التشغيل الكاملة.`;
+      }
+    }
+
+    function updateGlobalProgress() {
+      const { answered, total } = computeQuizStats();
+      const checkedCount = CHECKLIST_ITEMS.filter(i => appState.checklist[i.id]).length;
+      const totalTasks = total + CHECKLIST_ITEMS.length;
+      const doneTasks = answered + checkedCount;
+      const pct = Math.round((doneTasks / totalTasks) * 100);
+
+      const labelEl = document.getElementById(`global-progress-label`);
+      const fillEl = document.getElementById(`global-progress-fill`);
+      const barEl = document.getElementById(`global-progress-bar`);
+
+      if (labelEl) labelEl.textContent = `${pct}%`;
+      if (fillEl) fillEl.style.width = `${pct}%`;
+      if (barEl) barEl.setAttribute(`aria-valuenow`, String(pct));
+    }
+
+    /* =================== SCROLL REVEAL & INIT =================== */
+    function initScrollReveal() {
+      const sections = document.querySelectorAll(`.reveal-section`);
+      if (!(`IntersectionObserver` in window)) {
+        sections.forEach(s => s.classList.add(`is-visible`));
+        return;
+      }
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      sections.forEach(s => observer.observe(s));
+    }
+
+    function restoreControlsFromState() {
+      const sR = document.getElementById(`slider-readiness`);
+      const sX = document.getElementById(`slider-exercise`);
+      const sE = document.getElementById(`slider-effect`);
+      if (sR && appState.thorndike) sR.value = appState.thorndike.readiness;
+      if (sX && appState.thorndike) sX.value = appState.thorndike.exercise;
+      if (sE && appState.thorndike) sE.value = appState.thorndike.effect;
+
+      const scenarioBtns = document.getElementById(`scenario-buttons`);
+      if (scenarioBtns) {
+        const keys = [`literacy`, `digital`, `craft`, `health`];
+        scenarioBtns.querySelectorAll(`button`).forEach((btn, idx) => {
+          const active = keys[idx] === appState.activeScenario;
+          btn.classList.toggle(`is-active`, active);
+          btn.setAttribute(`aria-pressed`, active ? `true` : `false`);
+        });
+      }
+
+      const theoryBtns = document.getElementById(`theory-filter-row`);
+      if (theoryBtns) {
+        const keys = [`all`, `behavior`, `construct`, `social`];
+        theoryBtns.querySelectorAll(`button`).forEach((btn, idx) => {
+          const active = keys[idx] === appState.theoryFilter;
+          btn.classList.toggle(`is-active`, active);
+          btn.setAttribute(`aria-pressed`, active ? `true` : `false`);
+        });
+      }
+
+      const retentionBtns = document.getElementById(`retention-filter-row`);
+      if (retentionBtns) {
+        const keys = [`compare`, `decay`, `spaced`];
+        retentionBtns.querySelectorAll(`button`).forEach((btn, idx) => {
+          const active = keys[idx] === appState.retentionMode;
+          btn.classList.toggle(`is-active`, active);
+          btn.setAttribute(`aria-pressed`, active ? `true` : `false`);
+        });
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+          }
+        } catch (err) {
+          // Proceed with default initial state
+        }
+      }
+
+      restoreControlsFromState();
+      renderScenario();
+      renderMaslowDetail();
+      renderKolbDetail();
+      renderChecklist();
+      renderQuiz();
+      buildRadarChart();
+      renderThorndikeLab();
+      buildEbbinghausChart();
+      initScrollReveal();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
